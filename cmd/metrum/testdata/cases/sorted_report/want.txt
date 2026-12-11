@@ -1,0 +1,4 @@
+package             m  a  E  LCOM96b
+example.com/demo/a  1  1  1  0
+example.com/demo/z  1  0  0  undefined
+average                      0

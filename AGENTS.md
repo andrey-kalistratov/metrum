@@ -1,23 +1,44 @@
+## Работа с OpenSpec
+
+Используем соответствующие навыки OpenSpec на всех этапах работы над изменением.
+
+## Сопровождение документации
+
+- Учитываем назначение документа, сохраняем ясность структуры, краткость, однозначность и самодостаточность изложения.
+- Не переносим замечания механически: выделяем их смысл, оцениваем необходимость закрепления и выбираем подходящую степень обобщения.
+- Поддерживаем документ как единое целое: уточняем, объединяем, перераспределяем и удаляем положения вместо простого накопления новых. Сохраняем согласованный смысл и существенные обоснования.
+
 ## Git
 
-- Use Conventional Commits.
-- Create logical, atomic commits.
-- Commit only when explicitly requested.
-- Do not push, merge or rewrite history without approval.
+- Соблюдаем соглашение Conventional Commits.
+- Создаём логически цельные, атомарные коммиты.
+- Создаём коммиты только по явному запросу.
+- Не выполняем `push`, `merge` и не переписываем историю без согласования.
 
-## Development Workflow
+## Процесс разработки
 
-Follow test-driven development (Red-Green-Refactor) for behavioral changes.
+При изменении поведения кода следуем TDD (Red–Green–Refactor).
 
-For each logical implementation unit:
+Для каждой логически самостоятельной части реализации:
 
-1. Establish minimal types and interfaces with stubs where necessary.
-2. Write tests and derive expected results from the approved specifications, independently of the implementation.
-3. Verify that the tests fail for the expected reason.
-4. Implement the specified behavior and verify that the tests pass.
-5. Refactor as needed while preserving behavior.
+1. Определяем минимально необходимые типы и интерфейсы, при необходимости добавляем заглушки.
+2. Пишем тесты. Ожидаемые результаты определяем на основе согласованных спецификаций, независимо от реализации.
+3. Убеждаемся, что тесты завершаются неудачей по ожидаемой причине.
+4. Реализуем предусмотренное спецификацией поведение и убеждаемся, что тесты проходят.
+5. При необходимости проводим рефакторинг, сохраняя поведение.
 
-Do not weaken assertions or change expected results merely to accommodate the implementation. Resolve discrepancies between specifications, tests, and implementation explicitly.
+Не ослабляем проверки и не меняем ожидаемые результаты только для того, чтобы подогнать тесты под реализацию. Явно разрешаем расхождения между спецификациями, тестами и реализацией.
 
-Run all relevant tests and validation checks before completing a change.
+Перед завершением работы над изменением запускаем все относящиеся к нему тесты и проверки.
 
+## Стиль кода
+
+При написании, изменении и ревью основного и тестового кода читаем и соблюдаем [docs/CODE_STYLE.md](docs/CODE_STYLE.md).
+
+## Pull Request
+
+- Заголовок пишем на английском по [Conventional Commits](https://www.conventionalcommits.org/). Формулируем кратко и конкретно, выбирая тип по основному изменению.
+- Описание пишем на русском в виде краткой сводки существенных изменений.
+- Группируем изменения по категориям [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): «Добавлено», «Изменено», «Исправлено» и другие при необходимости. Используем только непустые разделы.
+- Не перечисляем несущественные детали реализации, промежуточные шаги, рабочие договорённости и будущие задачи. Не пересказываем историю обсуждений.
+- Не дублируем результаты стандартных проверок и показатели покрытия, доступные в GitHub checks. Особенности и ограничения проверок описываем, если они существенны для ревью.
