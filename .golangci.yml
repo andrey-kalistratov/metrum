@@ -1,0 +1,50 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    # Корректность кода.
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - errorlint
+    - nilerr
+    - gosec
+
+    # Читаемость и сопровождаемость.
+    - revive
+    - nolintlint
+    - cyclop
+    - gocognit
+
+    # Тестовый код.
+    - testifylint
+
+  settings:
+    govet:
+      enable:
+        - shadow
+      settings:
+        shadow:
+          strict: false
+    errcheck:
+      check-blank: true
+      check-type-assertions: true
+    nolintlint:
+      require-specific: true
+      require-explanation: true
+    cyclop:
+      max-complexity: 15
+    gocognit:
+      min-complexity: 20
+
+  exclusions:
+    generated: strict
+
+formatters:
+  enable:
+    - goimports
+  exclusions:
+    generated: strict

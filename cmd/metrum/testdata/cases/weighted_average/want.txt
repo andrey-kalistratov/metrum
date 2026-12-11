@@ -1,0 +1,5 @@
+package                     m  a  E  LCOM96b
+example.com/demo/large      2  3  3  0.5
+example.com/demo/small      1  1  1  0
+example.com/demo/undefined  0  0  0  undefined
+average                              0.25
